@@ -24,10 +24,13 @@
 
 ## 特色
 
+* 橫排、直排都可以用。
 * 拼音依台灣讀音，例如「期」標 qí，「危」標 wéi。
 * 讀音主要參考教育部資料，非教育部審定。
 * 輕聲不標調，例如「的」標 de。
 * 拼音用的是芫荽自己的英文字母，和字的筆調一致。
+
+![直排範例](img/vertical.png)
 
 ## 破音字
 
@@ -44,8 +47,8 @@
 
 ## 已知限制
 
-* 只適合橫排。直排時拼音會和上一個字重疊。
-* 行高比芫荽高，因為上方多了一排拼音。
+* 橫排的行高、直排的字距都比芫荽大，因為要留位置給拼音。
+* 直排在 Chrome 測試過。其他軟體若有問題，請回報。
 * 「一」和「不」不會自動變調，需要時請自己選讀音。
 * 收錄的字和注音芫荽相同，以繁體字為主。
 
@@ -103,10 +106,13 @@ For the font without readings, or with Zhuyin, please go to the author's own pro
 
 ## What to expect
 
+* It works in horizontal and in vertical text.
 * Readings are the ones used in Taiwan, for example 期 qí and 危 wéi.
 * The readings mainly follow materials from Taiwan's Ministry of Education. The Ministry has not reviewed or approved this font.
 * The neutral tone has no mark, for example 的 de.
 * The Pinyin is drawn in Iansui's own Latin letters.
+
+![Vertical text](img/vertical.png)
 
 ## Characters with more than one reading
 
@@ -116,8 +122,8 @@ The selectors and their order are the same as in Bpmf Iansui, so you can pick re
 
 ## Known limits
 
-* Horizontal text only. In vertical text the Pinyin overlaps the character before it.
-* Lines are taller than Iansui's, to make room for the Pinyin.
+* Horizontal lines are taller, and characters in vertical text further apart, than Iansui's, to make room for the Pinyin.
+* Vertical text has been tested in Chrome. Please report problems in other software.
 * 一 and 不 do not change tone by themselves. Pick the reading you need.
 * It covers the same characters as Bpmf Iansui, mostly Traditional Chinese.
 

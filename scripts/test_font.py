@@ -98,6 +98,23 @@ class Font(unittest.TestCase):
                 self.assertGreaterEqual(glyph.xMin, 0, name)
                 self.assertLessEqual(glyph.xMax, build.CELL, name)
 
+    def test_vertical_layout(self):
+        """In vertical text the Pinyin stays inside its own cell, and the character stays where the source puts it."""
+        def cell(font, name):
+            """The top and the bottom of the cell, measured from the glyph's own baseline."""
+            height, bearing = font['vmtx'][name]
+            top = bearing + getattr(font['glyf'][name], 'yMax', 0)
+            return top, top - height
+        for key, name in self.after.items():
+            source_top, source_bottom = cell(self.source, self.before[key])
+            top, bottom = cell(self.font, name)
+            self.assertEqual(bottom, source_bottom, chr(key[0]))
+            if any(p.startswith('py_') for p in parts_of(self.font, name)):
+                self.assertEqual(top, source_top + build.TALLER, chr(key[0]))
+                self.assertGreaterEqual(top, self.font['glyf'][name].yMax, chr(key[0]))
+            else:
+                self.assertEqual(top, source_top, chr(key[0]))
+
     def test_no_zhuyin_parts_left(self):
         self.assertFalse([n for n in self.font.getGlyphOrder() if build.is_zhuyin(n) or n.startswith('z_')])
         self.assertFalse([u for u in self.font.getBestCmap() if 0xE000 <= u <= 0xF8FF])
@@ -116,6 +133,7 @@ class Font(unittest.TestCase):
         web = TTFont(WOFF2)
         self.assertEqual(glyphs_by_code(web), self.after)
         self.assertEqual(web['hmtx'].metrics, self.font['hmtx'].metrics)
+        self.assertEqual(web['vmtx'].metrics, self.font['vmtx'].metrics)
         self.assertEqual(web['name'].getDebugName(0), self.font['name'].getDebugName(0))
 
 

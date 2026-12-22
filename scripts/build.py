@@ -35,7 +35,7 @@ SOURCE_COMMIT = 'fa20c2bb5e2986856974f00c93a662d0805c92a0'
 SOURCE_URL = f'https://raw.githubusercontent.com/ButTaiwan/bpmfvs/{SOURCE_COMMIT}/fonts/BpmfIansui-Regular.ttf'
 SOURCE_SHA256 = '25643a960a422e63de27a62c8ad31840c8c3bda457b2c2303494a3250b45ec57'
 
-VERSION = '1.000'
+VERSION = '1.100'
 FAMILY, FAMILY_ZH = 'Pinyin Iansui', '拼音芫荽'
 PROJECT_URL = 'https://github.com/wonderix-edtech/pinyin-iansui'
 LICENSE = ('This Font Software is licensed under the SIL Open Font License, Version 1.1. '
@@ -48,6 +48,7 @@ SIZE = 0.46     # size of the Pinyin letters, relative to the font's own Latin l
 MARGIN = 50     # least room at each side of a cell; a longer syllable (zhuāng) is drawn narrower
 HAN_TOP = 870   # the Pinyin's lowest point (the tail of a g) stays above this
 PAD = 20        # room above the highest tone mark
+TALLER = 500    # in vertical text, how much taller a character with a reading is than the source's 1000
 
 # Zhuyin part names in the source font, and how they are spelled.
 INITIALS = ('b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'zh', 'ch', 'sh', 'r', 'z', 'c', 's')
@@ -156,7 +157,7 @@ def component(name):
 
 def add_pinyin(font):
     """Replaces the Zhuyin of every character with Pinyin. Returns the syllables drawn."""
-    glyf, hmtx, cmap = font['glyf'], font['hmtx'], font.getBestCmap()
+    glyf, hmtx, vmtx, cmap = font['glyf'], font['hmtx'], font['vmtx'], font.getBestCmap()
     cells = [name for name in font.getGlyphOrder() if hmtx[name][0] == 1500]  # every full width glyph of the source
 
     glyphs = font.getGlyphSet()
@@ -171,6 +172,8 @@ def add_pinyin(font):
     syllables, read = {}, []
     for name in cells:
         glyph = glyf[name]
+        # Vertical text: where the top of the glyph's cell is.
+        cell_top = vmtx[name][1] + getattr(glyph, 'yMax', 0)
         parts = [c.glyphName for c in glyph.components if is_zhuyin(c.glyphName)] if glyph.isComposite() else []
         if not parts:
             hmtx[name] = (1000, hmtx[name][1])  # punctuation and bare characters: 1 em, nothing above
@@ -181,16 +184,18 @@ def add_pinyin(font):
         for part in glyph.components:
             part.x += (CELL - 1000) // 2  # the source draws the character in the first 1000 units
         glyph.components.append(component(glyph_name(syllable)))
-        read.append(name)
+        read.append((name, cell_top))
 
     for name, syllable in sorted(syllables.items()):
         glyf[name] = draw_syllable(font, syllable, baseline)
         glyf[name].recalcBounds(glyf)
         hmtx[name] = (0, glyf[name].xMin)  # only ever drawn as a part of a character
-        font['vmtx'][name] = (0, 0)
-    for name in read:
+        vmtx[name] = (0, 0)
+    for name, cell_top in read:
         glyf[name].recalcBounds(glyf)
         hmtx[name] = (CELL, glyf[name].xMin)
+        # The cell grows upwards by the row of Pinyin, so the Pinyin clears the character before it.
+        vmtx[name] = (1000 + TALLER, cell_top + TALLER - glyf[name].yMax)
 
     font['hhea'].ascent = font['OS/2'].sTypoAscender = ascent
     font['OS/2'].usWinAscent = max(font['OS/2'].usWinAscent, ascent)

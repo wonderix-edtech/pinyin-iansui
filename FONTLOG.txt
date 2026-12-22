@@ -8,6 +8,10 @@ Taiwan. It is a Modified Version of Bpmf Iansui 1.610, which is made from Iansui
 
 ChangeLog
 ---------
+2026-12-22  Version 1.100
+- Vertical text: a character with a reading is 1.5 em tall, so its Pinyin clears the character before it.
+- Horizontal text is unchanged.
+
 2026-12-22  Version 1.000
 - First version. The Zhuyin of Bpmf Iansui 1.610 replaced with Hanyu Pinyin above the character.
 - A character with a reading is 1.3 em wide; punctuation is 1 em wide.

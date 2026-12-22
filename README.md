@@ -16,6 +16,7 @@
 ## 特色
 
 * 拼音依台灣讀音，例如「期」標 qí，「危」標 wéi。
+* 讀音主要參考教育部資料，非教育部審定。
 * 輕聲不標調，例如「的」標 de。
 * 拼音用的是芫荽自己的英文字母，和字的筆調一致。
 
@@ -85,6 +86,7 @@ The characters come from [Iansui](https://github.com/ButTaiwan/iansui) by But Ko
 ## What to expect
 
 * Readings are the ones used in Taiwan, for example 期 qí and 危 wéi.
+* The readings mainly follow materials from Taiwan's Ministry of Education. The Ministry has not reviewed or approved this font.
 * The neutral tone has no mark, for example 的 de.
 * The Pinyin is drawn in Iansui's own Latin letters.
 

@@ -6,7 +6,16 @@
 
 在每個繁體中文字上方標好漢語拼音的開源字型。給學中文的孩子、海外的華語老師，和想看懂字怎麼念的人。
 
-字形來自 But Ko 的[芫荽](https://github.com/ButTaiwan/iansui)，讀音來自同一位作者的[注音芫荽](https://github.com/ButTaiwan/bpmfvs)。這個專案把字旁邊的注音換成字上方的拼音。
+這個專案把注音芫荽字旁邊的注音，換成字上方的拼音。
+
+## 原版字型
+
+| 字型 | 作者 | 用在這裡的部分 | 連結 |
+|---|---|---|---|
+| 芫荽 Iansui | But Ko | 字形 | https://github.com/ButTaiwan/iansui |
+| 注音芫荽 Bpmf Iansui | But Ko | 讀音和破音字的順序 | https://github.com/ButTaiwan/bpmfvs |
+
+想要沒有標音的版本，或標注音的版本，請到原作者的專案下載。
 
 ## 下載
 
@@ -76,7 +85,16 @@ python3 scripts/test_font.py
 
 An open source Traditional Chinese font with Hanyu Pinyin above every character. Made for children learning Chinese, for teachers outside Taiwan, and for anyone who wants to know how a character is read.
 
-The characters come from [Iansui](https://github.com/ButTaiwan/iansui) by But Ko, and the readings from [Bpmf Iansui](https://github.com/ButTaiwan/bpmfvs) by the same author. This project replaces the Zhuyin beside each character with Pinyin above it.
+This project takes Bpmf Iansui and replaces the Zhuyin beside each character with Pinyin above it.
+
+## The original fonts
+
+| Font | Author | What comes from it | Link |
+|---|---|---|---|
+| Iansui 芫荽 | But Ko | The characters | https://github.com/ButTaiwan/iansui |
+| Bpmf Iansui 注音芫荽 | But Ko | The readings and their order | https://github.com/ButTaiwan/bpmfvs |
+
+For the font without readings, or with Zhuyin, please go to the author's own projects.
 
 ## Download
 
